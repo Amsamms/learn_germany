@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn German Daily</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇩🇪 Learn German Daily</h1>
+            <p class="tagline">Master German one day at a time</p>
+        </header>
+
+        <div class="progress-section">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Day</span>
+                    <span class="stat-value" id="currentDay">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="streak">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Words Learned</span>
+                    <span class="stat-value" id="wordsLearned">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-section">
+            <div class="lesson-header">
+                <h2 id="lessonTitle">Today's Lesson</h2>
+                <span class="lesson-type" id="lessonType">Vocabulary</span>
+            </div>
+
+            <div class="lesson-content">
+                <div id="lessonDescription" class="lesson-description"></div>
+
+                <div class="flashcards" id="flashcardsContainer">
+                    <!-- Flashcards will be generated here -->
+                </div>
+
+                <div class="quiz-section" id="quizSection" style="display: none;">
+                    <h3>Quick Quiz</h3>
+                    <div id="quizQuestion" class="quiz-question"></div>
+                    <div id="quizOptions" class="quiz-options"></div>
+                    <div id="quizFeedback" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="lesson-navigation">
+                <button id="prevLesson" class="btn btn-secondary">← Previous Lesson</button>
+                <button id="startQuiz" class="btn btn-primary">Take Quiz</button>
+                <button id="nextLesson" class="btn btn-primary">Next Lesson →</button>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h3>💡 Learning Tip</h3>
+            <p id="dailyTip"></p>
+        </div>
+
+        <div class="ai-section">
+            <h3>🤖 AI Learning Assistant <span class="api-status disconnected" id="apiStatus">Not Connected</span></h3>
+
+            <div class="api-setup" id="apiSetup">
+                <p style="margin-bottom: 15px;">Enter your OpenAI API key to unlock AI-powered features like conversation practice, personalized explanations, and instant translation help.</p>
+                <input type="password" id="apiKeyInput" placeholder="Enter your OpenAI API key (sk-...)">
+                <button class="btn btn-primary" id="saveApiKey">Connect AI Assistant</button>
+                <button class="btn btn-secondary" id="removeApiKey" style="display: none;">Disconnect</button>
+            </div>
+
+            <div class="chat-container" id="chatContainer" style="display: none;">
+                <p style="margin-bottom: 15px;">Ask me anything about German! I can help with translations, grammar explanations, conversation practice, and more.</p>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Ask a question in English or German...">
+                    <button class="btn btn-primary" id="sendMessage">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <button id="resetProgress" class="btn-link">Reset Progress</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
