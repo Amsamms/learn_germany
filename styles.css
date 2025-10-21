@@ -199,6 +199,51 @@ header h1 {
     color: rgba(255, 255, 255, 0.8);
 }
 
+.speaker-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.speaker-btn:hover {
+    background: #1d4ed8;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.speaker-btn:active {
+    transform: scale(0.95);
+}
+
+.flashcard.flipped .speaker-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+}
+
+.flashcard.flipped .speaker-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.inline-speaker {
+    position: static;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
 .quiz-section {
     background: var(--background);
     padding: 25px;

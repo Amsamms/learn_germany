@@ -562,12 +562,20 @@ function createFlashcard(word, index) {
         <div class="flashcard-front">
             <div class="german">${word.german}</div>
             <div class="category">${word.category}</div>
+            <button class="speaker-btn" data-word="${word.german}" title="Hear pronunciation">🔊</button>
         </div>
     `;
 
     let isFlipped = false;
 
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+        // Don't flip if speaker button was clicked
+        if (e.target.classList.contains('speaker-btn')) {
+            e.stopPropagation();
+            pronounceWord(e.target.dataset.word);
+            return;
+        }
+
         isFlipped = !isFlipped;
         if (isFlipped) {
             card.classList.add('flipped');
@@ -576,20 +584,69 @@ function createFlashcard(word, index) {
                     <div class="english">${word.english}</div>
                     <div class="german">${word.german}</div>
                     <div class="category">${word.category}</div>
+                    <button class="speaker-btn" data-word="${word.german}" title="Hear pronunciation">🔊</button>
                 </div>
             `;
+            // Re-attach speaker button listener
+            const speakerBtn = card.querySelector('.speaker-btn');
+            speakerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                pronounceWord(e.target.dataset.word);
+            });
         } else {
             card.classList.remove('flipped');
             card.innerHTML = `
                 <div class="flashcard-front">
                     <div class="german">${word.german}</div>
                     <div class="category">${word.category}</div>
+                    <button class="speaker-btn" data-word="${word.german}" title="Hear pronunciation">🔊</button>
                 </div>
             `;
+            // Re-attach speaker button listener
+            const speakerBtn = card.querySelector('.speaker-btn');
+            speakerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                pronounceWord(e.target.dataset.word);
+            });
         }
     });
 
     return card;
+}
+
+// ============================================
+// PRONUNCIATION FUNCTIONALITY
+// ============================================
+
+function pronounceWord(text) {
+    // Check if browser supports Speech Synthesis
+    if ('speechSynthesis' in window) {
+        // Cancel any ongoing speech
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'de-DE'; // German language
+        utterance.rate = 0.8; // Slightly slower for learning
+        utterance.pitch = 1.0;
+
+        // Try to find a German voice
+        const voices = window.speechSynthesis.getVoices();
+        const germanVoice = voices.find(voice => voice.lang.startsWith('de'));
+        if (germanVoice) {
+            utterance.voice = germanVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+    } else {
+        alert('Sorry, your browser does not support text-to-speech. Try using Chrome, Edge, or Safari.');
+    }
+}
+
+// Load voices when they become available
+if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+    };
 }
 
 // ============================================
@@ -631,7 +688,16 @@ function displayQuiz() {
     document.getElementById('flashcardsContainer').style.display = 'none';
 
     const questionEl = document.getElementById('quizQuestion');
-    questionEl.textContent = `What does "${currentQuizQuestion.word.german}" mean?`;
+    questionEl.innerHTML = `
+        What does "${currentQuizQuestion.word.german}" mean?
+        <button class="speaker-btn inline-speaker" data-word="${currentQuizQuestion.word.german}" title="Hear pronunciation">🔊</button>
+    `;
+
+    // Add click listener to the speaker button in quiz
+    const quizSpeaker = questionEl.querySelector('.speaker-btn');
+    quizSpeaker.addEventListener('click', (e) => {
+        pronounceWord(e.target.dataset.word);
+    });
 
     const optionsEl = document.getElementById('quizOptions');
     optionsEl.innerHTML = '';
